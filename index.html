@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAPMINDS - Appointment Scheduling</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">◆</div>
+                <span class="logo-text">CAPMINDS</span>
+            </div>
+            <div class="header-right">
+                <div class="user-avatars">
+                    <div class="avatar">A</div>
+                    <div class="avatar">B</div>
+                    <div class="avatar">C</div>
+                </div>
+                <button class="btn-primary" id="bookAppointmentBtn">+ Book Appointment</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-view="calendar">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text">Calendar</span>
+            </a>
+            <a href="#" class="nav-item" data-view="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Calendar View -->
+        <div class="view" id="calendarView">
+            <div class="view-header">
+                <h2>Calendar</h2>
+                <div class="calendar-controls">
+                    <button class="btn-icon" id="prevMonth">‹</button>
+                    <div class="date-picker">
+                        <input type="date" id="calendarDate" class="date-input">
+                        <span class="current-month" id="currentMonth">January 18, 2023</span>
+                    </div>
+                    <button class="btn-icon" id="nextMonth">›</button>
+                    <button class="btn-secondary" id="todayBtn">Today</button>
+                    <select class="month-select" id="monthSelect">
+                        <option value="month">Month</option>
+                        <option value="week">Week</option>
+                        <option value="day">Day</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="calendar-user-info">
+                <span class="user-name">James Marry</span>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="calendar-day-name">SUNDAY</div>
+                    <div class="calendar-day-name">MONDAY</div>
+                    <div class="calendar-day-name">TUESDAY</div>
+                    <div class="calendar-day-name">WEDNESDAY</div>
+                    <div class="calendar-day-name">THURSDAY</div>
+                    <div class="calendar-day-name">FRIDAY</div>
+                    <div class="calendar-day-name">SATURDAY</div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar days will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div class="view hidden" id="dashboardView">
+            <div class="view-header">
+                <h2>Practice Dashboard</h2>
+            </div>
+
+            <div class="dashboard-filters">
+                <div class="filter-group">
+                    <input type="text" class="filter-input" id="patientSearchFilter" placeholder="🔍 Patient Search">
+                </div>
+                <div class="filter-group">
+                    <input type="text" class="filter-input" id="doctorSearchFilter" placeholder="🔍 Doctor Search">
+                </div>
+                <div class="filter-group">
+                    <input type="date" class="filter-input" id="dateFromFilter">
+                </div>
+                <span class="filter-separator">—</span>
+                <div class="filter-group">
+                    <input type="date" class="filter-input" id="dateToFilter">
+                </div>
+                <button class="btn-primary" id="updateFilterBtn">Update</button>
+            </div>
+
+            <div class="appointment-details">
+                <h3>Appointment Details</h3>
+                <div class="table-container">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Hospital</th>
+                                <th>Specialty</th>
+                                <th>Select Date</th>
+                                <th>Select Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            <!-- Appointments will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Schedule Appointment Modal -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Schedule Appointment</h3>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <form class="appointment-form" id="appointmentForm">
+                <input type="hidden" id="appointmentId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName">
+                            <span class="form-icon">👤</span>
+                            Patient Name
+                        </label>
+                        <select class="form-control" id="patientName" required>
+                            <option value="">Select Patient</option>
+                            <option value="Henry James">Henry James</option>
+                            <option value="Sarah Johnson">Sarah Johnson</option>
+                            <option value="Michael Brown">Michael Brown</option>
+                            <option value="Emily Davis">Emily Davis</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorName">
+                            <span class="form-icon">👨‍⚕️</span>
+                            Doctor Name
+                        </label>
+                        <select class="form-control" id="doctorName" required>
+                            <option value="">Select Doctor</option>
+                            <option value="James Marry">James Marry</option>
+                            <option value="Dr. Smith">Dr. Smith</option>
+                            <option value="Dr. Anderson">Dr. Anderson</option>
+                            <option value="Dr. Wilson">Dr. Wilson</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hospitalName">
+                            <span class="form-icon">🏥</span>
+                            Hospital Name
+                        </label>
+                        <select class="form-control" id="hospitalName" required>
+                            <option value="">Select Hospital</option>
+                            <option value="Salus Center (General Hospital)">Salus Center (General Hospital)</option>
+                            <option value="Ultracare (General Hospital)">Ultracare (General Hospital)</option>
+                            <option value="City Medical Center">City Medical Center</option>
+                            <option value="St. Mary's Hospital">St. Mary's Hospital</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialty">
+                            <span class="form-icon">⚕️</span>
+                            Specialty
+                        </label>
+                        <select class="form-control" id="specialty" required>
+                            <option value="">Select Specialty</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="Neurology">Neurology</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentDate">
+                            <span class="form-icon">📅</span>
+                            Select Date
+                        </label>
+                        <input type="date" class="form-control" id="appointmentDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointmentTime">
+                            <span class="form-icon">🕐</span>
+                            Select Time
+                        </label>
+                        <input type="time" class="form-control" id="appointmentTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="reason">Reason</label>
+                    <textarea class="form-control" id="reason" rows="3" placeholder="Enter reason for appointment"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="saveBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
